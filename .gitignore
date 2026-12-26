@@ -1,0 +1,22 @@
+# Fichiers à ne pas commiter sur Git
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Variables d'environnement (clés API, secrets)
+.env
+.env.local
+.env.production
+
+# Dépendances Node.js
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

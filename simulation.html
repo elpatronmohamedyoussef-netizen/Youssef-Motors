@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr" class="bg-slate-950 text-slate-100 selection:bg-amber-400 selection:text-black">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulateur LOA & Crédit Prestige | Youssef Motors</title>
+  <meta name="description" content="Simulez votre financement sur-mesure pour votre voiture ou moto de prestige. Calculez vos mensualités en LOA ou crédit classique sur 1,850 véhicules disponibles.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fbbf24'><path d='M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z'/></svg>">
+  
+  <!-- Tailwind CSS & Lucide Icons CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased">
+
+  <!-- HEADER / NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo Brand -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+          <i data-lucide="sparkles" class="w-6 h-6 text-slate-950"></i>
+        </div>
+        <div>
+          <span class="text-xl font-black tracking-wider bg-gradient-to-r from-white via-slate-100 to-amber-400 bg-clip-text text-transparent">
+            YOUSSEF
+          </span>
+          <span class="text-xs block text-amber-400 font-bold tracking-widest uppercase">
+            MOTORS • 1,850 VEHICLES
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center space-x-1 bg-slate-900/80 p-1.5 rounded-full border border-slate-800">
+        <a href="index.html" class="px-5 py-2 rounded-full text-xs font-bold transition-all text-slate-300 hover:text-white">Accueil</a>
+        <a href="catalog.html" class="px-5 py-2 rounded-full text-xs font-bold transition-all text-slate-300 hover:text-white">Catalogue (1,850)</a>
+        <a href="simulation.html" class="px-5 py-2 rounded-full text-xs font-bold transition-all text-slate-300 hover:text-white">Financement</a>
+        <a href="services.html" class="px-5 py-2 rounded-full text-xs font-bold transition-all text-slate-300 hover:text-white">Services</a>
+        <a href="about.html" class="px-5 py-2 rounded-full text-xs font-bold transition-all text-slate-300 hover:text-white">À Propos</a>
+        <a href="contact.html" class="px-5 py-2 rounded-full text-xs font-bold transition-all text-slate-300 hover:text-white">Contact & Devis</a>
+      </nav>
+
+      <!-- Quick CTA -->
+      <div class="flex items-center gap-3">
+        <button
+          onclick="openBookingModal('veh-1')"
+          class="hidden lg:flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 hover:bg-amber-400 hover:text-slate-950 text-xs font-bold transition-all shadow-md cursor-pointer"
+        >
+          <i data-lucide="phone" class="w-4 h-4"></i>
+          <span>Essai Privé</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Bar -->
+    <div class="md:hidden flex justify-around bg-slate-900 border-t border-slate-800 py-2.5 px-2 text-xs">
+      <a href="index.html" class="px-3 py-1 rounded-lg text-slate-400">Accueil</a>
+      <a href="catalog.html" class="px-3 py-1 rounded-lg text-slate-400">Catalogue (1,850)</a>
+      <a href="simulation.html" class="px-3 py-1 rounded-lg text-slate-400">Finance</a>
+      <a href="services.html" class="px-3 py-1 rounded-lg text-slate-400">Services</a>
+      <a href="contact.html" class="px-3 py-1 rounded-lg text-slate-400">Contact</a>
+    </div>
+  </header>
+
+  <!-- CONTENU PRINCIPAL DU SIMULATEUR -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pb-20">
+    <div class="text-center mb-10">
+      <div class="w-14 h-14 bg-amber-400/10 border border-amber-400/30 rounded-2xl flex items-center justify-center text-amber-400 mx-auto mb-4">
+        <i data-lucide="calculator" class="w-8 h-8"></i>
+      </div>
+      <h1 class="text-3xl font-black text-white">Simulateur LOA & Crédit Prestige</h1>
+      <p class="text-slate-400 text-xs mt-2 max-w-xl mx-auto">
+        Calculez en temps réel votre mensualité personnalisée sur l'ensemble de nos 1,850 véhicules avec ou sans apport.
+      </p>
+    </div>
+
+    <!-- CALCULATEUR CARD -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xl">
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+          Sélectionnez un véhicule dans les 1,850 modèles
+        </label>
+        <select
+          id="sim-vehicle-select"
+          class="w-full py-3 px-4 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:border-amber-400 cursor-pointer"
+        >
+          <!-- Options injectées dynamiquement par initFinancingPage() -->
+        </select>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Apport Initial -->
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-400">Apport Initial</span>
+            <span id="sim-deposit-value" class="text-amber-400 font-bold">15 000 €</span>
+          </div>
+          <input
+            id="sim-deposit-slider"
+            type="range"
+            min="0"
+            max="100000"
+            step="1000"
+            value="15000"
+            class="w-full accent-amber-400 bg-slate-900 cursor-pointer"
+          />
+        </div>
+
+        <!-- Durée du Contrat -->
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-400">Durée du contrat</span>
+            <span id="sim-duration-value" class="text-amber-400 font-bold">48 Mois</span>
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            <button
+              data-sim-duration="24"
+              class="py-1.5 text-xs font-bold rounded-lg border bg-slate-900 text-slate-400 border-slate-800 cursor-pointer transition-all"
+            >
+              24 m
+            </button>
+            <button
+              data-sim-duration="36"
+              class="py-1.5 text-xs font-bold rounded-lg border bg-slate-900 text-slate-400 border-slate-800 cursor-pointer transition-all"
+            >
+              36 m
+            </button>
+            <button
+              data-sim-duration="48"
+              class="py-1.5 text-xs font-bold rounded-lg border bg-amber-400 text-slate-950 border-amber-400 cursor-pointer transition-all"
+            >
+              48 m
+            </button>
+            <button
+              data-sim-duration="60"
+              class="py-1.5 text-xs font-bold rounded-lg border bg-slate-900 text-slate-400 border-slate-800 cursor-pointer transition-all"
+            >
+              60 m
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Résultat Mensualité -->
+      <div class="p-6 rounded-xl bg-slate-950 border border-amber-400/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <span class="text-xs text-slate-400">Mensualité estimée (Taux 4.9% TAEG fixe)</span>
+          <div id="sim-monthly-payment" class="text-3xl font-black text-amber-400">
+            0 € <span class="text-xs font-normal text-slate-400">/mois</span>
+          </div>
+        </div>
+        <button
+          id="sim-validate-btn"
+          class="w-full sm:w-auto px-6 py-3.5 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl shadow-lg transition-all cursor-pointer"
+        >
+          Valider cette offre
+        </button>
+      </div>
+    </div>
+
+    <!-- AVANTAGES DU FINANCEMENT PRESTIGE -->
+    <div class="mt-12 grid sm:grid-cols-3 gap-6">
+      <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+        <i data-lucide="shield-check" class="w-6 h-6 text-amber-400"></i>
+        <h3 class="text-sm font-bold text-white">Garantie Perte Financière</h3>
+        <p class="text-xs text-slate-400">Indemnisation à valeur d'achat en cas de sinistre total pendant toute la durée du contrat.</p>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+        <i data-lucide="clock" class="w-6 h-6 text-amber-400"></i>
+        <h3 class="text-sm font-bold text-white">Réponse Express sous 24h</h3>
+        <p class="text-xs text-slate-400">Étude de dossier VIP confidentielle avec accord de principe sous 24 heures ouvrées.</p>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+        <i data-lucide="credit-card" class="w-6 h-6 text-amber-400"></i>
+        <h3 class="text-sm font-bold text-white">Option d'Achat Flexible</h3>
+        <p class="text-xs text-slate-400">Possibilité de renouveler votre véhicule, conserver le modèle ou lever l'option de rachat au terme.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 border-t border-slate-800 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-amber-400 flex items-center justify-center text-slate-950">
+              <i data-lucide="sparkles" class="w-5 h-5 text-slate-950"></i>
+            </div>
+            <span class="font-black text-white text-base tracking-wider">YOUSSEF MOTORS</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Stock record certifié : 250 voitures neuves, 300 d'occasion, 600 motos neuves et 700 motos d'occasion.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Naviguer</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="index.html" class="hover:text-amber-400">Accueil Prestige</a></li>
+            <li><a href="catalog.html" class="hover:text-amber-400">Stock 1,850 Véhicules</a></li>
+            <li><a href="simulation.html" class="hover:text-amber-400">Calculateur LOA / Crédit</a></li>
+            <li><a href="services.html" class="hover:text-amber-400">Services & Conciergerie</a></li>
+            <li><a href="about.html" class="hover:text-amber-400">À Propos du Showroom</a></li>
+            <li><a href="contact.html" class="hover:text-amber-400">Contact & Devis</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Catégories Directes</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="catalog.html?type=car&condition=Neuf" class="hover:text-amber-400">250 Voitures Neuves</a></li>
+            <li><a href="catalog.html?type=car&condition=Occasion" class="hover:text-amber-400">300 Voitures Occasion</a></li>
+            <li><a href="catalog.html?type=bike&condition=Neuf" class="hover:text-amber-400">600 Motos Neuves</a></li>
+            <li><a href="catalog.html?type=bike&condition=Occasion" class="hover:text-amber-400">700 Motos Occasion</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Garantie & Engagement</h4>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Chaque véhicule bénéficie d'une inspection complète 150 points et d'une garantie valable dans tout le réseau constructeur européen.
+          </p>
+          <div class="mt-4 text-xs text-slate-400 space-y-1">
+            <p><strong class="text-white">Showroom :</strong> 125 Av. des Champs-Élysées, 75008 Paris</p>
+            <p><strong class="text-white">Téléphone :</strong> +33 (0)1 42 68 00 00</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-slate-900 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500">
+        <p>© 2026 Youssef Motors. Catalogue complet 1,850 véhicules.</p>
+        <p class="mt-2 sm:mt-0">Haute Performance & Luxe.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL FICHE DÉTAILLÉE -->
+  <div id="vehicle-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <button 
+        onclick="closeVehicleDetail()"
+        class="absolute top-4 right-4 z-10 p-2 rounded-full bg-slate-950/80 text-slate-400 hover:text-white border border-slate-800 cursor-pointer"
+        aria-label="Fermer"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="modal-detail-content"></div>
+    </div>
+  </div>
+
+  <!-- MODAL RÉSERVATION / ESSAI -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 relative shadow-2xl space-y-4">
+      <button 
+        onclick="closeBookingModal()"
+        class="absolute top-4 right-4 text-slate-400 hover:text-white cursor-pointer"
+        aria-label="Fermer"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div>
+        <span class="text-xs font-bold uppercase text-amber-400">Réservation d'essai & Offre de Financement</span>
+        <h3 id="booking-vehicle-name" class="text-lg font-black text-white mt-0.5">Véhicule Sélectionné</h3>
+      </div>
+
+      <form onsubmit="handleBookingSubmit(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Nom & Prénom</label>
+          <input required type="text" placeholder="Alexandre Dupont" class="w-full px-3 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white outline-none focus:border-amber-400">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Téléphone</label>
+          <input required type="tel" placeholder="+33 6 12 34 56 78" class="w-full px-3 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white outline-none focus:border-amber-400">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Date d'essai souhaitée</label>
+          <input required type="date" class="w-full px-3 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white outline-none focus:border-amber-400">
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs uppercase rounded-xl shadow-lg mt-2 cursor-pointer transition-all">
+          Valider le Dossier de Financement
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="js/data.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>

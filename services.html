@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr" class="bg-slate-950 text-slate-100 selection:bg-amber-400 selection:text-black">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services & Conciergerie Automobile de Prestige | Youssef Motors</title>
+  <meta name="description" content="Découvrez les services exclusifs Youssef Motors : Mandat de recherche sur-mesure sous 14 jours, inspection 150 points, livraison VIP Europe et detailing haut de gamme.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fbbf24'><path d='M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z'/></svg>">
+  
+  <!-- Tailwind CSS & Lucide Icons CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased">
+
+  <!-- HEADER / NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo Brand -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+          <i data-lucide="sparkles" class="w-6 h-6 text-slate-950"></i>
+        </div>
+        <div>
+          <span class="text-xl font-black tracking-wider bg-gradient-to-r from-white via-slate-100 to-amber-400 bg-clip-text text-transparent">
+            YOUSSEF
+          </span>
+          <span class="text-xs block text-amber-400 font-bold tracking-widest uppercase">
+            MOTORS • 1,850 VEHICLES
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center space-x-1 bg-slate-900/80 p-1.5 rounded-full border border-slate-800">
+        <a href="index.html" class="px-5 py-2 rounded-full text-xs font-bold transition-all text-slate-300 hover:text-white">Accueil</a>
+        <a href="catalog.html" class="px-5 py-2 rounded-full text-xs font-bold transition-all text-slate-300 hover:text-white">Catalogue (1,850)</a>
+        <a href="simulation.html" class="px-5 py-2 rounded-full text-xs font-bold transition-all text-slate-300 hover:text-white">Financement</a>
+        <a href="services.html" class="px-5 py-2 rounded-full text-xs font-bold transition-all text-slate-300 hover:text-white">Services</a>
+        <a href="about.html" class="px-5 py-2 rounded-full text-xs font-bold transition-all text-slate-300 hover:text-white">À Propos</a>
+        <a href="contact.html" class="px-5 py-2 rounded-full text-xs font-bold transition-all text-slate-300 hover:text-white">Contact & Devis</a>
+      </nav>
+
+      <!-- Quick CTA -->
+      <div class="flex items-center gap-3">
+        <button
+          onclick="openBookingModal('veh-1')"
+          class="hidden lg:flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 hover:bg-amber-400 hover:text-slate-950 text-xs font-bold transition-all shadow-md cursor-pointer"
+        >
+          <i data-lucide="phone" class="w-4 h-4"></i>
+          <span>Essai Privé</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Bar -->
+    <div class="md:hidden flex justify-around bg-slate-900 border-t border-slate-800 py-2.5 px-2 text-xs">
+      <a href="index.html" class="px-3 py-1 rounded-lg text-slate-400">Accueil</a>
+      <a href="catalog.html" class="px-3 py-1 rounded-lg text-slate-400">Catalogue (1,850)</a>
+      <a href="simulation.html" class="px-3 py-1 rounded-lg text-slate-400">Finance</a>
+      <a href="services.html" class="px-3 py-1 rounded-lg text-slate-400">Services</a>
+      <a href="contact.html" class="px-3 py-1 rounded-lg text-slate-400">Contact</a>
+    </div>
+  </header>
+
+  <!-- CONTENU PRINCIPAL DE SERVICES -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pb-20">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span class="text-xs font-black uppercase tracking-widest text-amber-400">Prestations Haut de Gamme</span>
+      <h1 class="text-3xl sm:text-5xl font-black text-white mt-2 leading-tight">
+        L'Excellence du Service <br>
+        <span class="bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-500 bg-clip-text text-transparent">
+          Youssef Motors
+        </span>
+      </h1>
+      <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+        Au-delà de notre catalogue de 1,850 véhicules, nous vous offrons un accompagnement sur-mesure digne des plus grandes maisons d'orfèvrerie automobile.
+      </p>
+    </div>
+
+    <!-- GRILLE DES SERVICES -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Service 1 -->
+      <div class="p-8 rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-400/50 transition-all space-y-4 shadow-xl group">
+        <div class="w-14 h-14 rounded-xl bg-amber-400/10 text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+          <i data-lucide="star" class="w-7 h-7"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white group-hover:text-amber-400 transition-colors">Mandat de Recherche International</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Configuration rare, couleur sur-mesure ou série limitée introuvable : nos sourceurs privés inspectent et sécurisent votre véhicule dans les collections privées d'Europe en moins de 14 jours.
+        </p>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="p-8 rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-400/50 transition-all space-y-4 shadow-xl group">
+        <div class="w-14 h-14 rounded-xl bg-amber-400/10 text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+          <i data-lucide="shield-check" class="w-7 h-7"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white group-hover:text-amber-400 transition-colors">Inspection 150 Points & Garantie 24 Mois</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Diagnostic moteur, relevé des compressions, test télémétrie, état des batteries hybrides/électriques et historique certifié. Garantie intégrale valable dans tout le réseau constructeur européen.
+        </p>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="p-8 rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-400/50 transition-all space-y-4 shadow-xl group">
+        <div class="w-14 h-14 rounded-xl bg-amber-400/10 text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+          <i data-lucide="calculator" class="w-7 h-7"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white group-hover:text-amber-400 transition-colors">Ingénierie Financière & Fiscale</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Solutions d'optimisation en LOA, LLD, Crédit-Bail pour particuliers et professionnels. Optimisation de l'amortissement comptable et gestion des formalités d'immatriculation express.
+        </p>
+      </div>
+
+      <!-- Service 4 -->
+      <div class="p-8 rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-400/50 transition-all space-y-4 shadow-xl group">
+        <div class="w-14 h-14 rounded-xl bg-amber-400/10 text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+          <i data-lucide="sparkles" class="w-7 h-7"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white group-hover:text-amber-400 transition-colors">Livraison VIP sur Plateau Fermé</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Votre véhicule est transporté en toute discrétion sous remorque capitonnée et climatisée jusqu'à votre domicile ou lieu de villégiature en France, Suisse, Monaco ou partout en Europe.
+        </p>
+      </div>
+
+      <!-- Service 5 -->
+      <div class="p-8 rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-400/50 transition-all space-y-4 shadow-xl group">
+        <div class="w-14 h-14 rounded-xl bg-amber-400/10 text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+          <i data-lucide="credit-card" class="w-7 h-7"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white group-hover:text-amber-400 transition-colors">Reprise Cash Immédiate & Dépôt-Vente</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Estimation rigoureuse selon les cotes du marché prestige international. Rachat comptant sous 24h ou mise en valeur dans notre showroom des Champs-Élysées pour un dépôt-vente sécurisé.
+        </p>
+      </div>
+
+      <!-- Service 6 -->
+      <div class="p-8 rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-400/50 transition-all space-y-4 shadow-xl group">
+        <div class="w-14 h-14 rounded-xl bg-amber-400/10 text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+          <i data-lucide="layers" class="w-7 h-7"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white group-hover:text-amber-400 transition-colors">Atelier Detailing & Film PPF</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Traitement céramique 9H, polissage miroir multi-passes, pose de film de protection carrosserie (PPF) auto-cicatrisant et sellerie cuir traitée aux nanotechnologies.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- BANNIÈRE CONTACT VIP -->
+    <div class="mt-16 bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 border border-amber-400/30 rounded-3xl p-8 sm:p-12 text-center space-y-6">
+      <h2 class="text-2xl sm:text-3xl font-black text-white">Besoin d'un Service Sur-Mesure ?</h2>
+      <p class="text-xs sm:text-sm text-slate-400 max-w-xl mx-auto">
+        Nos conseillers VIP sont à votre disposition 6 jours sur 7 pour vous proposer une solution adaptée à vos exigences les plus pointues.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a 
+          href="contact.html" 
+          class="px-8 py-3.5 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl shadow-lg transition-transform hover:scale-105"
+        >
+          Contacter la Conciergerie
+        </a>
+        <a 
+          href="catalog.html" 
+          class="px-8 py-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs uppercase tracking-wider rounded-xl transition-colors"
+        >
+          Découvrir les 1,850 Véhicules
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 border-t border-slate-800 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-amber-400 flex items-center justify-center text-slate-950">
+              <i data-lucide="sparkles" class="w-5 h-5 text-slate-950"></i>
+            </div>
+            <span class="font-black text-white text-base tracking-wider">YOUSSEF MOTORS</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Stock record certifié : 250 voitures neuves, 300 d'occasion, 600 motos neuves et 700 motos d'occasion.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Naviguer</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="index.html" class="hover:text-amber-400">Accueil Prestige</a></li>
+            <li><a href="catalog.html" class="hover:text-amber-400">Stock 1,850 Véhicules</a></li>
+            <li><a href="simulation.html" class="hover:text-amber-400">Calculateur LOA / Crédit</a></li>
+            <li><a href="services.html" class="hover:text-amber-400">Services & Conciergerie</a></li>
+            <li><a href="about.html" class="hover:text-amber-400">À Propos du Showroom</a></li>
+            <li><a href="contact.html" class="hover:text-amber-400">Contact & Devis</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Catégories Directes</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="catalog.html?type=car&condition=Neuf" class="hover:text-amber-400">250 Voitures Neuves</a></li>
+            <li><a href="catalog.html?type=car&condition=Occasion" class="hover:text-amber-400">300 Voitures Occasion</a></li>
+            <li><a href="catalog.html?type=bike&condition=Neuf" class="hover:text-amber-400">600 Motos Neuves</a></li>
+            <li><a href="catalog.html?type=bike&condition=Occasion" class="hover:text-amber-400">700 Motos Occasion</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Garantie & Engagement</h4>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Chaque véhicule bénéficie d'une inspection complète 150 points et d'une garantie valable dans tout le réseau constructeur européen.
+          </p>
+          <div class="mt-4 text-xs text-slate-400 space-y-1">
+            <p><strong class="text-white">Showroom :</strong> 125 Av. des Champs-Élysées, 75008 Paris</p>
+            <p><strong class="text-white">Téléphone :</strong> +33 (0)1 42 68 00 00</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-slate-900 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500">
+        <p>© 2026 Youssef Motors. Catalogue complet 1,850 véhicules.</p>
+        <p class="mt-2 sm:mt-0">Haute Performance & Luxe.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL FICHE DÉTAILLÉE -->
+  <div id="vehicle-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <button 
+        onclick="closeVehicleDetail()"
+        class="absolute top-4 right-4 z-10 p-2 rounded-full bg-slate-950/80 text-slate-400 hover:text-white border border-slate-800 cursor-pointer"
+        aria-label="Fermer"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="modal-detail-content"></div>
+    </div>
+  </div>
+
+  <!-- MODAL RÉSERVATION / ESSAI -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 relative shadow-2xl space-y-4">
+      <button 
+        onclick="closeBookingModal()"
+        class="absolute top-4 right-4 text-slate-400 hover:text-white cursor-pointer"
+        aria-label="Fermer"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div>
+        <span class="text-xs font-bold uppercase text-amber-400">Réservation d'essai</span>
+        <h3 id="booking-vehicle-name" class="text-lg font-black text-white mt-0.5">Véhicule Sélectionné</h3>
+      </div>
+
+      <form onsubmit="handleBookingSubmit(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Nom & Prénom</label>
+          <input required type="text" placeholder="Alexandre Dupont" class="w-full px-3 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white outline-none focus:border-amber-400">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Téléphone</label>
+          <input required type="tel" placeholder="+33 6 12 34 56 78" class="w-full px-3 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white outline-none focus:border-amber-400">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Date d'essai souhaitée</label>
+          <input required type="date" class="w-full px-3 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white outline-none focus:border-amber-400">
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs uppercase rounded-xl shadow-lg mt-2 cursor-pointer transition-all">
+          Confirmer le Rendez-vous
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="js/data.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>
